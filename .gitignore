@@ -1,0 +1,18 @@
+# Data (never commit raw or processed EEG)
+data/
+*.edf
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store

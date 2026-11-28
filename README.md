@@ -14,4 +14,15 @@ Some seizures are preceded by measurable warning signs and others aren't. This p
 
 CHB-MIT Scalp EEG Database (PhysioNet). Not included in the repo.
 
+## Repository structure
+
+| Folder | Purpose |
+|---|---|
+| `analysis/` | Notebooks and code for bifurcation analysis of the reduced 2-variable Epileptor (fixed points, saddle-node, eigenvalues) |
+| `models/` | XGBoost classifier training and patient-level cross-validation |
+| `figures/` | Saved plots for the paper |
+| `data/raw/` | Raw CHB-MIT EDF files (not tracked by git) |
+| `data/processed/` | Preprocessed/windowed data (not tracked by git) |
+| `notebooks/` | Exploratory scratch notebooks |
+
 Work in progress.
