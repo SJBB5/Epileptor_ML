@@ -93,7 +93,6 @@ z_values = h(x_rest)
 
 plt.figure()
 plt.plot(z_values, eigenvalue(x_rest), label='exact')
-plt.plot(z_values, -np.sqrt(8*(z_values - z_c)), '--', label='approximation -sqrt(8(z - z_c))')
 plt.axhline(0, color='gray')
 plt.axvline(z_c, color='gray')
 plt.xlabel('z (held fixed)')
