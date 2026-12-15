@@ -11,6 +11,8 @@
 #   4. variance of x with noise added, simulation vs formula
 
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.integrate import solve_ivp
 
@@ -52,13 +54,13 @@ x_middle = np.linspace(-4/3, 0, 200)     # unstable
 x_seizure = np.linspace(0, 1.2, 200)     # stable (seizure)
 
 plt.figure()
-plt.plot(h(x_rest), x_rest, 'k', label='stable')
-plt.plot(h(x_seizure), x_seizure, 'k')
-plt.plot(h(x_middle), x_middle, 'k--', label='unstable')
-plt.plot(z_c, x_knee, 'ro', label='saddle-node (onset)')
-plt.plot(4.1, 0, 'bo', label='upper knee (offset)')
-plt.xlabel('z (held fixed)')
-plt.ylabel('equilibrium x')
+plt.plot(x_rest, h(x_rest), 'k', label='stable')
+plt.plot(x_seizure, h(x_seizure), 'k')
+plt.plot(x_middle, h(x_middle), 'k--', label='unstable')
+plt.plot(x_knee, z_c, 'ro', label='saddle-node (onset)')
+plt.plot(0, 4.1, 'bo', label='upper knee (offset)')
+plt.xlabel('equilibrium x')
+plt.ylabel('z (held fixed)')
 plt.title('Bifurcation diagram of the fast system')
 plt.legend()
 plt.savefig('figures/fig1_bifurcation_diagram.png', dpi=300, bbox_inches='tight')
@@ -141,5 +143,3 @@ plt.ylabel('variance of x')
 plt.title('Variance grows near the saddle-node')
 plt.legend()
 plt.savefig('figures/fig4_variance.png', dpi=300, bbox_inches='tight')
-
-plt.show()
