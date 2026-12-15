@@ -2,26 +2,28 @@
 
 Final project for Math 472/572: Mathematical and Computational Neuroscience.
 
-Some seizures are preceded by measurable warning signs and others aren't. This project uses bifurcation analysis of the Epileptor model to explain why, then turns the theory into features for a machine learning model that predicts seizures from EEG.
+Uses bifurcation analysis of the reduced Epileptor model to motivate features for seizure prediction, then tests those features on real EEG.
 
-## Plan
+## What the code does
 
-- Analyze the Epileptor's saddle-node bifurcation and derive early-warning indicators (variance, autocorrelation, spectral reddening)
-- Train a classifier on real EEG and compare warning signals across seizure onset types
+**Bifurcation analysis** (`analysis/reduced_epileptor.py`): Analyses the 2-variable Epileptor's saddle-node bifurcation — fixed points, eigenvalues, phase plane. Produces figures 1–3.
+
+**Feature extraction** (`features/indicators.py`, `models/build_dataset.py`): For each EEG segment, computes sliding-window variance, autocorrelation, and low/high power ratio (theory-motivated) plus standard band power and line length (baseline). Trend features (slope, Kendall's τ) over a 5-minute lookback are added for each. Segments are labelled preictal (30 min before a seizure) or interictal (≥2 hours from any seizure).
+
+**Classification** (`models/classifier.py`, `models/nn_classifier.py`): XGBoost and MLP classifiers trained on the feature table with GroupKFold and leave-one-patient-out cross-validation. Results saved to `data/processed/` for the comparison notebook.
+
+**Comparison** (`notebooks/compare_models.ipynb`): Loads saved results from both classifiers and plots ROC-AUC, precision/recall/F1, and the GroupKFold-to-LOPO generalisation drop.
 
 ## Data
 
-CHB-MIT Scalp EEG Database (PhysioNet). Not included in the repo.
+CHB-MIT Scalp EEG Database (PhysioNet). Place EDF files under `data/raw/<patient>/`. Not tracked by git.
 
-## Repository structure
+## Run order
 
-| Folder | Purpose |
-|---|---|
-| `analysis/` | Notebooks and code for bifurcation analysis of the reduced 2-variable Epileptor (fixed points, saddle-node, eigenvalues) |
-| `models/` | XGBoost classifier training and patient-level cross-validation |
-| `figures/` | Saved plots for the paper |
-| `data/raw/` | Raw CHB-MIT EDF files (not tracked by git) |
-| `data/processed/` | Preprocessed/windowed data (not tracked by git) |
-| `notebooks/` | Exploratory scratch notebooks |
-
-Work in progress.
+```
+python analysis/reduced_epileptor.py
+python models/build_dataset.py
+python models/classifier.py
+python models/nn_classifier.py
+# then open notebooks/compare_models.ipynb
+```
