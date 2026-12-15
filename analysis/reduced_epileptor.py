@@ -4,11 +4,10 @@
 #   dx/dt = 4.1 - x^3 - 2x^2 - z
 #   dz/dt = (4*(x - x0) - z) / tau0
 #
-# This script makes 4 plots:
+# This script makes 3 plots:
 #   1. bifurcation diagram (x vs z with z held fixed)
 #   2. phase plane for a healthy and an epileptic value of x0
 #   3. eigenvalue of the rest state as z changes
-#   4. variance of x with noise added, simulation vs formula
 
 import numpy as np
 import matplotlib
@@ -102,44 +101,3 @@ plt.ylabel('eigenvalue of rest state')
 plt.title('Eigenvalue goes to zero at the saddle-node')
 plt.legend()
 plt.savefig('figures/fig3_eigenvalue.png', dpi=300, bbox_inches='tight')
-
-
-# ---------- Plot 4: variance with noise ----------
-# For each fixed z, start at the rest state, add small random kicks,
-# and measure how much x fluctuates. Compare to sigma^2 / (2|lambda|).
-
-def rest_state(z):
-    # solve 4.1 - x^3 - 2x^2 - z = 0 and take the most negative real root
-    roots = np.roots([1, 2, 0, z - 4.1])
-    real_roots = roots[abs(roots.imag) < 1e-9].real
-    return min(real_roots)
-
-sigma = 0.02
-dt = 0.01
-n_steps = 300000
-np.random.seed(0)
-
-z_list = np.linspace(z_c + 0.05, z_c + 1.5, 15)
-sim_variance = []
-theory_variance = []
-
-for z in z_list:
-    x_star = rest_state(z)
-    x = x_star
-    xs = []
-    for k in range(n_steps):
-        x = x + (h(x) - z)*dt + sigma*np.sqrt(dt)*np.random.randn()
-        if k > 20000:          # skip the start so it has time to settle
-            xs.append(x)
-    sim_variance.append(np.var(xs))
-    theory_variance.append(sigma**2 / (2*abs(eigenvalue(x_star))))
-
-plt.figure()
-plt.plot(z_list, theory_variance, 'k', label='theory: sigma^2 / (2|lambda|)')
-plt.plot(z_list, sim_variance, 'ro', label='simulation')
-plt.axvline(z_c, color='gray')
-plt.xlabel('z (held fixed)')
-plt.ylabel('variance of x')
-plt.title('Variance grows near the saddle-node')
-plt.legend()
-plt.savefig('figures/fig4_variance.png', dpi=300, bbox_inches='tight')

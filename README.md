@@ -7,7 +7,6 @@ Some seizures are preceded by measurable warning signs and others aren't. This p
 ## Plan
 
 - Analyze the Epileptor's saddle-node bifurcation and derive early-warning indicators (variance, autocorrelation, spectral reddening)
-- Simulate drift-driven vs. noise-driven seizure onsets to validate the pipeline
 - Train a classifier on real EEG and compare warning signals across seizure onset types
 
 ## Data
