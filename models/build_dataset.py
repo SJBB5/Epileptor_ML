@@ -11,6 +11,7 @@
 # Run from the repo root:  python models/build_dataset.py
 
 import sys
+import os
 import numpy as np
 import pandas as pd
 from scipy.signal import welch
@@ -224,5 +225,6 @@ for pat in PATIENTS:
     print(f"  {pat}: {len(sub)} rows, "
           f"{(sub['label']==1).sum()} preictal, {(sub['label']==0).sum()} interictal")
 
+os.makedirs("data/processed", exist_ok=True)
 df.to_csv("data/processed/features.csv", index=False)
 print("Saved data/processed/features.csv")

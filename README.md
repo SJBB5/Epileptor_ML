@@ -18,12 +18,15 @@ Uses bifurcation analysis of the reduced Epileptor model to motivate features fo
 
 CHB-MIT Scalp EEG Database (PhysioNet). Place EDF files under `data/raw/<patient>/`. Not tracked by git.
 
-## Run order
+## Reproducing the paper
 
+1. Download chb01–chb10 from PhysioNet (https://physionet.org/content/chbmit/1.0.0/) into `data/raw/`, keeping each `chbXX-summary.txt` alongside its EDF files.
+2. Install dependencies: `pip install -r requirements.txt`
+3. Run in order from the repo root:
 ```
-python analysis/reduced_epileptor.py
-python models/build_dataset.py
-python models/classifier.py
-python models/nn_classifier.py
-# then open notebooks/compare_models.ipynb
+python analysis/reduced_epileptor.py   # Figs 1–3
+python models/build_dataset.py         # builds data/processed/features.csv
+python models/classifier.py            # XGBoost results + feature importance figure
+python models/nn_classifier.py         # MLP results
 ```
+4. Open `notebooks/compare_models.ipynb` for Table 1 and comparison figures.

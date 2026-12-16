@@ -50,6 +50,8 @@ patient = df["patient"].values
 # pos_weight mirrors XGBoost's scale_pos_weight
 n_neg = (y == 0).sum()
 n_pos = (y == 1).sum()
+torch.manual_seed(42)
+np.random.seed(42)
 pos_weight = torch.tensor([n_neg / n_pos], dtype=torch.float32)
 print(f"pos_weight = {pos_weight.item():.1f}")
 

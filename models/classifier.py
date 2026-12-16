@@ -168,7 +168,7 @@ ax.set_xticklabels(list(feature_sets.keys()))
 ax.set_ylabel("ROC AUC")
 ax.set_ylim(0, 1)
 ax.axhline(0.5, color="gray", linestyle="--", label="chance")
-ax.set_title(f"XGBoost seizure prediction — GroupKFold (k={n_splits})\nchb01, {len(df)} rows")
+ax.set_title(f"XGBoost seizure prediction — GroupKFold (k={n_splits})\nchb01–chb10, {len(df)} rows")
 ax.legend()
 
 # add value labels on bars
